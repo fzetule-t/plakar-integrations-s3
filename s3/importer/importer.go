@@ -38,7 +38,6 @@ import (
 	"github.com/PlakarKorp/integration-sdk"
 	"github.com/PlakarKorp/integration-sdk/location"
 	"github.com/PlakarKorp/integrations/s3/common"
-	"github.com/PlakarKorp/kloset/objects"
 )
 
 type S3Importer struct {
@@ -249,7 +248,7 @@ func (p *S3Importer) Import(ctx context.Context, records chan<- *integration.Rec
 
 	type statJob struct {
 		key string
-		fi  objects.FileInfo
+		fi  integration.FileInfo
 	}
 
 	jobs := make(chan statJob, statWorkerNb*2)
